@@ -1,4 +1,5 @@
-# LaTeX build files
+# Build files (make rebuilds them)
+src/*.pdf
 *.aux
 *.log
 *.fls
@@ -6,8 +7,5 @@
 *.out
 *.synctex.gz
 
-# Source material that is not ours to publish
-map_gym_original.png
-map_markup.png
-map_template.svg
-map_notes_remarkable.pdf
+# Working material that is not published (gym plan, sketches)
+private/

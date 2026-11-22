@@ -1,6 +1,6 @@
 % A3 notice poster for the Teamplausch recording, German and English side by side.
-% Build: latexmk -pdf teamplausch_poster.tex && latexmk -c
-% Optional file: photo.jpg (portrait, about 4:5) next to this file. The map is map.pdf (map.tex).
+% Build from the repository root: make
+% Optional: assets/photo.jpg (portrait, about 4:5). The map is map.pdf, built from map.tex.
 % Colours: German titles/subtitles/headings petrol, English ones magenta, body text dark.
 \documentclass{article}
 \usepackage[a3paper, hmargin=18mm, vmargin=14mm]{geometry}
@@ -45,7 +45,7 @@
   {\size{14}{17}\bfseries\color{depetrol}TEAMPLAUSCH \textperiodcentered{} 28.~NOVEMBER 2026\par}
 \end{minipage}\hfill
 \begin{minipage}[c]{60mm}\raggedleft
-  \includegraphics[height=11mm]{OST-logo.jpg}
+  \includegraphics[height=11mm]{assets/OST-logo.jpg}
 \end{minipage}
 
 \vspace{4mm}
@@ -75,60 +75,59 @@
 \begin{tabular}{@{}p{\colw}@{\hspace{8.5mm}}!{\color{ostdark!25}\vrule width 0.4pt}@{\hspace{8.5mm}}p{\colw}@{}}
 \headde{Worum geht es?}
 \body{Ich bin Aaron und studiere Elektrotechnik an der OST in Rapperswil. In meiner
-Semesterarbeit \emph{Visual Boulder Trainer} entwickle ich ein System, das mit einer
-Kamera misst, wo Kletternde ihre Hände auf die Griffe legen. Später soll es nach
-einem Sturz zeigen, wo der eigene Griff von den erfolgreichen Versuchen abweicht.
-Ein Wettkampf ist dafür ideal: Viele versuchen dieselben Boulder, und die
+Semesterarbeit \emph{Visual Boulder Trainer} entwickle ich eine Methode, die mit einer
+Kamera misst, wo Kletternde ihre Hände auf die Griffe legen, und falsche
+Handpositionen erkennt. Ein Wettkampf ist dafür ideal: Viele versuchen dieselben Boulder, und die
 erfolgreichen Versuche bilden die Referenz.}
 &
 \headen{What is this about?}
 \body{I'm Aaron and I study Electrical and Computer Engineering at OST in Rapperswil.
-In my semester thesis \emph{Visual Boulder Trainer} I am developing a system that
-uses a camera to measure where climbers place their hands on the holds. Later it
-should show a climber who fell where their grip differed from the successful
-attempts. A competition is ideal for this: many people try the same boulders, and
+In my semester thesis \emph{Visual Boulder Trainer} I am developing a method that
+uses a camera to measure where climbers place their hands on the holds and to
+detect incorrect hand positions. A competition is ideal for this: many people try the same boulders, and
 the successful attempts become the reference.}
 \gap
 \headde{Was wird aufgenommen?}
 \body{Zwei Kameras filmen von oben: eine die Sektoren A und B, eine die Sektoren H1
-und H2 (Plan unten). Sie nehmen nur Bild auf, keinen Ton, und werden vor dem Finale
-abgebaut. Mich interessieren die Hände auf den Griffen, nicht wer du bist.}
+und H2 (Plan unten). Sie nehmen nur Bild auf, keinen Ton. Ausgewertet wird, wo die
+Hände auf den Griffen liegen, später vielleicht auch die Position der übrigen
+Gliedmassen und des Körperschwerpunkts. Personen werden nicht identifiziert.}
 &
 \headen{What is recorded?}
 \body{Two cameras film from above: one sectors A and B, one sectors H1 and H2 (map
-below). They record video only, no sound, and are taken down before the finals.
-What I look at are the hands on the holds, not who you are.}
+below). They record video only, no sound. The analysis looks at where the hands are
+placed on the holds, later maybe also at the position of the other limbs and the
+centre of mass. People are not identified.}
 \gap
 \headde{Was passiert mit den Videos?}
-\body{Die Videos bleiben auf meinem Laptop und in den Speichern der OST. Sie werden
-nur für diese Arbeit und mögliche Folgearbeiten von Studierenden an der OST
-verwendet, betreut von Prof.\ Dr.\ Martin Weisenhorn, und nicht ausserhalb der OST
-weitergegeben. Gesichter werden automatisch unkenntlich gemacht: In Arbeiten und
-Präsentationen erscheinen nur Bilder mit unkenntlichen Gesichtern, und nichts wird
-online gestellt. Aufnahmen, auf denen Kinder oder Jugendliche erkennbar sind,
+\body{Gesichter werden automatisch unkenntlich gemacht. Die Videos werden nur auf
+meinen Geräten und in den IT-Systemen der OST gespeichert und nur für diese Arbeit und
+mögliche Folgearbeiten von Studierenden der OST verwendet, betreut von Prof.\ Dr.\
+Martin Weisenhorn. Sie werden nicht an Dritte weitergegeben und nie online gestellt. Falls Bilder in einer Arbeit oder Präsentation gezeigt werden, sind die
+Gesichter unkenntlich. Aufnahmen, auf denen Kinder oder Jugendliche erkennbar sind,
 lösche ich. Die Videos werden für diese Projekte aufbewahrt; deine Aufnahmen lösche
 ich auf Wunsch jederzeit.}
 &
 \headen{What happens with the videos?}
-\body{The videos stay on my laptop and in OST's storage. They are used only for this
-thesis and possible follow-up projects of students at OST, supervised by Prof.\
-Dr.\ Martin Weisenhorn, and are not passed on outside OST. Faces are blurred
-automatically: theses and presentations only show images with blurred faces, and
-nothing is posted online. Footage in which children or teenagers can be recognised
+\body{Faces are blurred automatically. The videos are stored only on my own devices
+and in OST's IT systems and are used only for this thesis and possible follow-up
+projects of students at OST, supervised by Prof.\ Dr.\ Martin Weisenhorn. They are
+not passed on to third parties and never posted online. If images are shown in a thesis or a
+presentation, the faces are blurred. Footage in which children or teenagers can be recognised
 is deleted. The videos are kept for these projects; I delete your footage whenever
 you ask.}
 \gap
 \headde{Du willst nicht gefilmt werden?}
 \body{Kein Problem. Sprich mich direkt an (ich bin auf dem Foto), ruf an, schreib
 mir oder nutze den QR-Code. Sag mir ungefähr, wann du geklettert bist und was du
-anhattest, damit ich dich finde. Dann lösche ich alle Aufnahmen von dir. Falls du
-mich später nicht erreichst: Prof.\ Dr.\ Martin Weisenhorn, \profmail.}
+anhattest, damit ich dich finde. Dann lösche ich alle Aufnahmen von dir. In einem
+Jahr oder später wende dich bitte an Prof.\ Dr.\ Martin Weisenhorn, \profmail.}
 &
 \headen{You don't want to be filmed?}
 \body{No problem. Talk to me (I'm the one in the photo), call, write, or use the QR
 code. Tell me roughly when you climbed and what you were wearing, so that I can
-find you. I then delete all footage of you. If you can't reach me later: Prof.\
-Dr.\ Martin Weisenhorn, \profmail.}
+find you. I then delete all footage of you. In a year or later, please contact
+Prof.\ Dr.\ Martin Weisenhorn, \profmail.}
 \end{tabular}
 
 \vspace{3mm}
@@ -157,8 +156,8 @@ Dr.\ Martin Weisenhorn, \profmail.}
 \begin{tcolorbox}[enhanced, colback=cardgrey, colframe=cardgrey, arc=4mm,
   left=6mm, right=6mm, top=3mm, bottom=3mm, boxrule=0pt]
   \begin{minipage}[c]{29mm}
-    \IfFileExists{photo.jpg}{%
-      \includegraphics[width=29mm, height=36mm, keepaspectratio]{photo.jpg}}{%
+    \IfFileExists{assets/photo.jpg}{%
+      \includegraphics[width=29mm, height=36mm, keepaspectratio]{assets/photo.jpg}}{%
       \tcbox[colback=white, colframe=ostdark!40, boxrule=0.5mm, arc=1.5mm, size=fbox]{%
         \begin{minipage}[c][34mm][c]{27mm}\centering
           \textcolor{ostdark!50}{\size{20}{20}\faCamera}\par\vspace{2mm}
