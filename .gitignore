@@ -5,3 +5,9 @@
 *.fdb_latexmk
 *.out
 *.synctex.gz
+
+# Source material that is not ours to publish
+map_gym_original.png
+map_markup.png
+map_template.svg
+map_notes_remarkable.pdf

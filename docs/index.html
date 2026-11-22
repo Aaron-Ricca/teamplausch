@@ -3,124 +3,334 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teamplausch 2026 – Videoaufnahmen / Video recording</title>
+<title>Teamplausch 2026 – Visual Boulder Trainer</title>
 <meta name="robots" content="noindex">
 <style>
-  :root { --magenta: #d82366; --dark: #292025; --grey: #f2f0f1; }
+  :root { --magenta: #d82366; --petrol: #00707a; --dark: #292025; --grey: #f2f0f1; --muted: #6b6168; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-         color: var(--dark); line-height: 1.5; background: #fff; }
-  header, main, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
-  header { padding-top: 1.8rem; border-bottom: 2px solid var(--magenta); padding-bottom: 1.2rem; }
-  .event { color: var(--magenta); font-weight: bold; letter-spacing: .03em; margin: 0; }
-  h1 { font-size: 2rem; line-height: 1.15; margin: .5rem 0 .2rem; }
-  .en-title { color: var(--magenta); font-size: 1.35rem; font-weight: bold; margin: 0 0 .8rem; }
-  .lang { display: flex; gap: .5rem; margin: 1.2rem 0 0; }
-  .lang a { text-decoration: none; border: 1px solid var(--magenta); color: var(--magenta);
-            padding: .25rem .8rem; border-radius: 1rem; font-size: .9rem; }
-  h2 { color: var(--magenta); font-size: 1.15rem; margin: 1.6rem 0 .3rem; }
-  section > h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: .08em;
-                 color: #8a7f86; margin: 2rem 0 0; }
-  .button { display: inline-block; background: var(--magenta); color: #fff;
-            text-decoration: none; font-weight: bold; padding: .75rem 1.1rem;
-            border-radius: .5rem; margin: .5rem 0; }
-  .card { background: var(--grey); border-radius: .75rem; padding: 1rem 1.2rem; margin: 2rem 0 0; }
-  footer { margin-top: 2rem; padding-bottom: 2rem; font-size: .85rem; color: #6b6168; }
+         color: var(--dark); line-height: 1.55; background: #fff; }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+  header { border-bottom: 2px solid var(--magenta); padding: 1.6rem 0 1.2rem; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .event { color: var(--magenta); font-weight: bold; letter-spacing: .04em; margin: 0; font-size: .95rem; }
+  .switch { display: flex; border: 1.5px solid var(--magenta); border-radius: 2rem; overflow: hidden; }
+  .switch button { border: 0; background: #fff; color: var(--magenta); font: inherit; font-weight: bold;
+                   padding: .3rem .9rem; cursor: pointer; }
+  .switch button.active { background: var(--magenta); color: #fff; }
+  .title { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
+  .rec { flex: none; width: 4.2rem; height: 4.2rem; border-radius: 50%; background: var(--magenta);
+         display: grid; place-items: center; position: relative; }
+  .rec svg { width: 2.2rem; fill: #fff; }
+  .rec span { position: absolute; top: -.35rem; right: -1.4rem; background: #fff; color: #e10600;
+              border: 2px solid #e10600; border-radius: .4rem; font-size: .7rem; font-weight: bold;
+              padding: 0 .3rem; }
+  .rec span::before { content: "\25CF "; animation: blink 1.4s infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  h1 { font-size: 2rem; line-height: 1.15; margin: 0; }
+  .sub { margin: .8rem 0 0; }
+  h2 { color: var(--magenta); font-size: 1.25rem; margin: 2rem 0 .4rem; }
+  .steps { padding-left: 1.2rem; }
+  .steps li { margin: .3rem 0; }
+  figure { margin: 1rem 0; }
+  figcaption { color: var(--muted); font-size: .85rem; }
+  .hands { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .hands img, .route img, .map img { width: 100%; border-radius: .4rem; display: block; }
+  .route img { max-width: 18rem; }
+  dl { margin: 0; }
+  dt { font-weight: bold; margin-top: .8rem; }
+  dd { margin: .1rem 0 0; }
+  .button { display: inline-block; background: var(--magenta); color: #fff; text-decoration: none;
+            font-weight: bold; padding: .75rem 1.1rem; border-radius: .5rem; margin: .5rem .4rem .5rem 0; }
+  .card { background: var(--grey); border-radius: .75rem; padding: 1rem 1.2rem; margin: 1rem 0; }
+  .card a { display: inline-block; margin-right: 1rem; }
+  .timeline { list-style: none; padding: 0; border-left: 2px solid var(--magenta); margin-left: .4rem; }
+  .timeline li { padding: 0 0 .7rem 1rem; position: relative; }
+  .timeline li::before { content: ""; position: absolute; left: -.42rem; top: .45rem; width: .7rem;
+                         height: .7rem; border-radius: 50%; background: var(--magenta); }
+  footer { color: var(--muted); font-size: .85rem; padding: 2rem 0 3rem; }
   a { color: var(--magenta); }
+  body.de [lang="en"], body.en [lang="de"] { display: none !important; }
+  /* German titles and headings petrol, English magenta, as on the poster */
+  body.de .event, body.de h1, body.de h2, body.de .sub { color: var(--petrol); }
+  body.en .event, body.en h1, body.en h2, body.en .sub { color: var(--magenta); }
 </style>
 </head>
-<body>
+<body class="de">
 <header>
-  <p class="event">TEAMPLAUSCH · 28. NOVEMBER 2026</p>
-  <h1>Dieser Wettkampf wird gefilmt</h1>
-  <p class="en-title">This competition is being filmed</p>
-  <p>Für eine studentische Forschungsarbeit an der OST, mit dem Einverständnis der Veranstalter.<br>
-  For a student research project at OST, with the organisers' permission.</p>
-  <p class="lang"><a href="#de">Deutsch</a><a href="#en">English</a></p>
+ <div class="wrap">
+  <div class="top">
+    <p class="event">TEAMPLAUSCH · <span lang="de">28. NOVEMBER 2026</span><span lang="en">28 NOVEMBER 2026</span></p>
+    <div class="switch" role="group" aria-label="Sprache / language">
+      <button type="button" data-set="de">DE</button><button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+  <div class="title">
+    <div class="rec" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h10A1.5 1.5 0 0 1 16 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 3 17.5zM17 10l4-2.5v9L17 14z"/></svg>
+      <span>REC</span>
+    </div>
+    <div>
+      <h1 lang="de">Dieser Wettkampf wird gefilmt</h1>
+      <h1 lang="en">This competition is being filmed</h1>
+    </div>
+  </div>
+  <p class="sub" lang="de">Für eine studentische Forschungsarbeit an der OST, mit dem Einverständnis der Veranstalter.</p>
+  <p class="sub" lang="en">For a student research project at OST, with the organisers' permission.</p>
+ </div>
 </header>
 
-<main>
-<section id="de" lang="de">
-  <h3>Deutsch</h3>
+<main class="wrap">
+
+<!-- ======================================================= DEUTSCH -->
+<div lang="de">
   <h2>Worum geht es?</h2>
   <p>Ich bin Aaron und studiere Elektrotechnik an der OST in Rapperswil. In meiner
-  Semesterarbeit <em>Visual Boulder Trainer</em> entwickle ich ein System, das mit
-  einer Kamera misst, wo Kletternde ihre Hände auf die Griffe legen. Später soll es
-  nach einem Sturz zeigen, wo der eigene Griff von den erfolgreichen Versuchen
-  abweicht. Ein Wettkampf ist dafür ideal: Viele versuchen dieselben Boulder, und
-  die erfolgreichen Versuche bilden die Referenz.</p>
+  Semesterarbeit <em>Visual Boulder Trainer</em> entwickle ich ein System, das mit einer
+  Kamera misst, wo Kletternde ihre Hände auf die Griffe legen. Später soll es nach einem
+  Sturz zeigen, wo der eigene Griff von den erfolgreichen Versuchen abweicht. Ein
+  Wettkampf ist dafür ideal: Viele versuchen dieselben Boulder, und die erfolgreichen
+  Versuche bilden die Referenz.</p>
+
+  <h2>So funktioniert es</h2>
+  <ol class="steps">
+    <li>Eine fest montierte Kamera filmt die Wand. Die Griffe einer Route werden einmal
+        markiert.</li>
+    <li>Eine Posenschätzung findet Handgelenke und Ellbogen; um jede Hand wird ein kleiner
+        Bildausschnitt gelegt.</li>
+    <li>Im Ausschnitt wird die Hand von der Wand getrennt: Pixel, die noch die Holzstruktur
+        der leeren Wand zeigen, sind Wand, auch im Schatten.</li>
+    <li>Aus der Hand wird ein Punkt berechnet und über das Raster der Schraublöcher
+        (20&nbsp;cm) in Zentimeter umgerechnet.</li>
+    <li>Die erfolgreichen Versuche ergeben pro Griff eine Referenz, mit der ein
+        missglückter Versuch verglichen wird.</li>
+  </ol>
+  <figure class="hands">
+    <img src="img/hand_crop.jpg" alt="Ausschnitt um eine Hand an einem Griff">
+    <img src="img/hand_wall.png" alt="Als Wand erkannte Pixel (weiss)">
+    <img src="img/hand_result.jpg" alt="Segmentierte Hand (grün) und von Hand gezeichnete Hand (magenta)">
+    <figcaption style="grid-column: 1 / -1">Ausschnitt um eine Hand · als Wand erkannte
+    Pixel (weiss) · segmentierte Hand (grün) und von Hand gezeichnete Hand (magenta).</figcaption>
+  </figure>
+  <figure class="route">
+    <img src="img/route.jpg" alt="Testroute mit markierten Griffen">
+    <figcaption>Testroute mit den markierten Griffen (grün: Start, rot: Top).</figcaption>
+  </figure>
 
   <h2>Was wird aufgenommen?</h2>
-  <p>Ein bis zwei Kameras filmen die Wände von oben. Sie nehmen nur Bild auf, keinen
-  Ton, und werden vor dem Finale abgebaut. Mich interessieren die Hände auf den
-  Griffen, nicht wer du bist.</p>
+  <p>Zwei Kameras filmen von oben: eine die Sektoren A und B, eine die Sektoren H1 und H2.
+  Sie nehmen nur Bild auf, keinen Ton, und werden vor dem Finale abgebaut. Mich
+  interessieren die Hände auf den Griffen, nicht wer du bist.</p>
+  <figure class="map">
+    <img src="img/map.png" alt="Hallenplan: gefilmte Sektoren A, B, H1 und H2 und die Positionen der zwei Kameras">
+    <figcaption>Magenta: gefilmte Sektoren. Die Kamera über dem Bistro filmt A und B, die Kamera auf Sektor C filmt H1 und H2. Graue Wände werden nicht gefilmt. Das Plakat hängt beim Eingang.</figcaption>
+  </figure>
 
-  <h2>Was passiert mit den Videos?</h2>
-  <p>Die Videos bleiben auf meinem Laptop und auf einem Computer der OST. Ich
-  verwende sie nur für dieses Projekt und gebe sie nicht weiter. Gesichter werden
-  automatisch unkenntlich gemacht: In meiner Arbeit und ihrer Präsentation
-  erscheinen nur Bilder mit unkenntlichen Gesichtern, und nichts wird online
-  gestellt. Aufnahmen, auf denen Kinder oder Jugendliche erkennbar sind, lösche ich.</p>
-
-  <h2>Wie lange werden sie aufbewahrt?</h2>
-  <p>Die Videos werden für dieses Projekt aufbewahrt. Wenn du es wünschst, lösche
-  ich deine Aufnahmen jederzeit, auch lange nach dem Wettkampf.</p>
+  <h2>Datenschutz</h2>
+  <p>Diese Angaben erfüllen die Informationspflicht nach Art. 19 des Bundesgesetzes über
+  den Datenschutz (DSG, SR&nbsp;235.1).</p>
+  <dl>
+    <dt>Verantwortlich</dt>
+    <dd>Aaron Ricca, Student der OST Ostschweizer Fachhochschule,
+        <a href="mailto:aaron.ricca@ost.ch">aaron.ricca@ost.ch</a>. Betreut von Prof. Dr.
+        Martin Weisenhorn, <a href="mailto:martin.weisenhorn@ost.ch">martin.weisenhorn@ost.ch</a>.</dd>
+    <dt>Zweck</dt>
+    <dd>Forschung: Messung der Handposition auf den Griffen in dieser Semesterarbeit und in
+        möglichen Folgearbeiten von Studierenden der OST. Es werden keine Personen
+        identifiziert.</dd>
+    <dt>Welche Daten</dt>
+    <dd>Videobilder ohne Ton der Sektoren A, B, H1 und H2 während des Wettkampfs bis zum
+        Finale. Keine Namen und keine weiteren Angaben.</dd>
+    <dt>Empfänger</dt>
+    <dd>Der betreuende Professor und allenfalls Studierende der OST, die das Projekt
+        weiterführen, unter denselben Regeln. Keine Weitergabe ausserhalb der OST, keine
+        Veröffentlichung der Videos.</dd>
+    <dt>Speicherort</dt>
+    <dd>Mein Laptop und die Speicher der OST.</dd>
+    <dt>Unkenntlichmachung</dt>
+    <dd>Gesichter werden automatisch unkenntlich gemacht, bevor Bilder irgendwo gezeigt
+        werden. Ergebnisse werden nur so veröffentlicht, dass niemand erkennbar ist
+        (Art. 31 Abs. 2 lit. e DSG).</dd>
+    <dt>Kinder und Jugendliche</dt>
+    <dd>Aufnahmen, auf denen sie erkennbar sind, werden gelöscht.</dd>
+    <dt>Aufbewahrung</dt>
+    <dd>So lange, wie sie für diese Projekte gebraucht werden. Auf Wunsch lösche ich deine
+        Aufnahmen jederzeit.</dd>
+    <dt>Deine Rechte</dt>
+    <dd>Du kannst Auskunft verlangen (Art. 25 DSG), die Löschung deiner Aufnahmen verlangen
+        oder der Bearbeitung widersprechen, formlos per E-Mail. Beschwerden kannst du beim
+        Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten einreichen
+        (<a href="https://www.edoeb.admin.ch">edoeb.admin.ch</a>).</dd>
+    <dt>Diese Website</dt>
+    <dd>Wird über GitHub Pages (GitHub Inc., USA) ausgeliefert; GitHub kann dabei technische
+        Daten wie die IP-Adresse verarbeiten. Die Seite selbst setzt keine Cookies, nutzt
+        keine Tracker und lädt keine externen Inhalte.</dd>
+  </dl>
 
   <h2>Du willst nicht gefilmt werden?</h2>
-  <p>Kein Problem. Sprich mich direkt an, ruf an (Nummer auf dem Plakat) oder
-  schreib mir. Sag mir ungefähr, wann du geklettert bist und was du anhattest,
-  damit ich dich finde. Dann lösche ich alle Aufnahmen von dir.</p>
+  <p>Kein Problem. Sprich mich direkt an, ruf an (Nummer auf dem Plakat) oder schreib mir.
+  Sag mir ungefähr, wann du geklettert bist und was du anhattest, damit ich dich finde.
+  Dann lösche ich alle Aufnahmen von dir. Falls du mich später nicht erreichst:
+  Prof. Dr. Martin Weisenhorn, <a href="mailto:martin.weisenhorn@ost.ch">martin.weisenhorn@ost.ch</a>.</p>
   <a class="button" href="mailto:aaron.ricca@ost.ch?subject=Teamplausch%202026%3A%20bitte%20meine%20Aufnahmen%20l%C3%B6schen&amp;body=Hoi%20Aaron%2C%0A%0Abitte%20l%C3%B6sche%20die%20Aufnahmen%20von%20mir%20vom%20Teamplausch%20(28.%20November%202026).%0A%0ASo%20findest%20du%20mich%3A%0A-%20ungef%C3%A4hr%20wann%20ich%20geklettert%20bin%3A%20%0A-%20was%20ich%20anhatte%3A%20%0A%0ADanke">Löschung per E-Mail verlangen</a>
 
-  <h2>Verantwortlich</h2>
-  <p>Aaron Ricca, OST Ostschweizer Fachhochschule, betreut von Prof. Dr. Martin
-  Weisenhorn. Datenschutz: Bundesgesetz über den Datenschutz (DSG, SR 235.1).</p>
-</section>
+  <h2>Lass uns vernetzen!</h2>
+  <p>Du kletterst, schraubst Routen, führst eine Halle oder beschäftigst dich mit
+  Bewegungsanalyse oder Computer Vision? Ich freue mich über Feedback, Ideen und neue
+  Kontakte. Für die Weiterentwicklung, zum Beispiel in meiner Bachelorarbeit, suche ich
+  Hallen und Kletternde, die mitmachen möchten.</p>
+  <div class="card">
+    <strong>Aaron Ricca</strong> · Student Elektrotechnik, OST<br>
+    <a href="mailto:aaron.ricca@ost.ch">aaron.ricca@ost.ch</a>
+    <a href="https://www.linkedin.com/in/aaron-ricca">LinkedIn</a>
+    <a href="https://github.com/Aaron-Ricca">GitHub</a>
+  </div>
 
-<section id="en" lang="en">
-  <h3>English</h3>
+  <h2>Zeitplan</h2>
+  <ul class="timeline">
+    <li><strong>28. November 2026</strong> – Aufnahmen am Teamplausch</li>
+    <li><strong>18. Dezember 2026</strong> – Abgabe der Semesterarbeit</li>
+    <li><strong>29. Januar 2027</strong> – Präsentation an der OST</li>
+  </ul>
+</div>
+
+<!-- ======================================================= ENGLISH -->
+<div lang="en">
   <h2>What is this about?</h2>
-  <p>I'm Aaron and I study Electrical and Computer Engineering at OST in
-  Rapperswil. In my semester thesis <em>Visual Boulder Trainer</em> I am developing
-  a system that uses a camera to measure where climbers place their hands on the
-  holds. Later it should show a climber who fell where their grip differed from the
-  successful attempts. A competition is ideal for this: many people try the same
-  boulders, and the successful attempts become the reference.</p>
+  <p>I'm Aaron and I study Electrical and Computer Engineering at OST in Rapperswil. In my
+  semester thesis <em>Visual Boulder Trainer</em> I am developing a system that uses a
+  camera to measure where climbers place their hands on the holds. Later it should show a
+  climber who fell where their grip differed from the successful attempts. A competition is
+  ideal for this: many people try the same boulders, and the successful attempts become the
+  reference.</p>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>A fixed camera films the wall. The holds of a route are marked once.</li>
+    <li>A pose model finds wrists and elbows; a small crop is placed around each hand.</li>
+    <li>Inside the crop the hand is separated from the wall: pixels that still show the
+        wood texture of the empty wall are wall, also in the shadow.</li>
+    <li>A point is computed from the hand and converted to centimetres with the grid of
+        bolt holes (20&nbsp;cm).</li>
+    <li>The successful attempts give a reference per hold, which a failed attempt is
+        compared with.</li>
+  </ol>
+  <figure class="hands">
+    <img src="img/hand_crop.jpg" alt="Crop around a hand on a hold">
+    <img src="img/hand_wall.png" alt="Pixels recognised as wall (white)">
+    <img src="img/hand_result.jpg" alt="Segmented hand (green) and hand-painted hand (magenta)">
+    <figcaption style="grid-column: 1 / -1">Crop around a hand · pixels recognised as wall
+    (white) · segmented hand (green) and hand-painted hand (magenta).</figcaption>
+  </figure>
+  <figure class="route">
+    <img src="img/route.jpg" alt="Test route with marked holds">
+    <figcaption>Test route with the marked holds (green: start, red: top).</figcaption>
+  </figure>
 
   <h2>What is recorded?</h2>
-  <p>One or two cameras film the walls from above. They record video only, no
-  sound, and are taken down before the finals. What I look at are the hands on the
-  holds, not who you are.</p>
+  <p>Two cameras film from above: one sectors A and B, one sectors H1 and H2. They record
+  video only, no sound, and are taken down before the finals. What I look at are the hands
+  on the holds, not who you are.</p>
+  <figure class="map">
+    <img src="img/map.png" alt="Gym map: filmed sectors A, B, H1 and H2 and the positions of the two cameras">
+    <figcaption>Magenta: filmed sectors. The camera above the bistro films A and B, the camera on top of sector C films H1 and H2. Grey walls are not filmed. The poster hangs at the entrance.</figcaption>
+  </figure>
 
-  <h2>What happens with the videos?</h2>
-  <p>The videos stay on my laptop and on a computer at OST. I use them only for
-  this project and do not pass them on. Faces are blurred automatically: my thesis
-  and its presentation only show images with blurred faces, and nothing is posted
-  online. Footage in which children or teenagers can be recognised is deleted.</p>
-
-  <h2>How long are they kept?</h2>
-  <p>The videos are kept for this project. If you ask, I delete your footage at
-  any time, also long after the competition.</p>
+  <h2>Privacy</h2>
+  <p>This information fulfils the duty to inform under Art. 19 of the Swiss Federal Act on
+  Data Protection (DSG, SR&nbsp;235.1).</p>
+  <dl>
+    <dt>Responsible</dt>
+    <dd>Aaron Ricca, student at OST Eastern Switzerland University of Applied Sciences,
+        <a href="mailto:aaron.ricca@ost.ch">aaron.ricca@ost.ch</a>. Supervised by Prof. Dr.
+        Martin Weisenhorn, <a href="mailto:martin.weisenhorn@ost.ch">martin.weisenhorn@ost.ch</a>.</dd>
+    <dt>Purpose</dt>
+    <dd>Research: measuring the hand position on the holds in this semester thesis and in
+        possible follow-up projects of students at OST. Nobody is identified.</dd>
+    <dt>What data</dt>
+    <dd>Video images without sound of sectors A, B, H1 and H2 during the competition until
+        the finals. No names and no other information.</dd>
+    <dt>Recipients</dt>
+    <dd>The supervising professor and, if any, OST students who continue the project, under
+        the same rules. Not passed on outside OST, videos never published.</dd>
+    <dt>Storage</dt>
+    <dd>My laptop and OST's storage.</dd>
+    <dt>Blurring</dt>
+    <dd>Faces are blurred automatically before any image is shown anywhere. Results are only
+        published in a way that nobody can be recognised (Art. 31 para. 2 lit. e DSG).</dd>
+    <dt>Children and teenagers</dt>
+    <dd>Footage in which they can be recognised is deleted.</dd>
+    <dt>Retention</dt>
+    <dd>As long as needed for these projects. I delete your footage whenever you ask.</dd>
+    <dt>Your rights</dt>
+    <dd>You can ask for information (Art. 25 DSG), ask for your footage to be deleted, or
+        object to the processing, informally by email. Complaints can be filed with the
+        Federal Data Protection and Information Commissioner
+        (<a href="https://www.edoeb.admin.ch">edoeb.admin.ch</a>).</dd>
+    <dt>This website</dt>
+    <dd>Served by GitHub Pages (GitHub Inc., USA); GitHub may process technical data such
+        as your IP address. The page itself sets no cookies, uses no trackers and loads no
+        external content.</dd>
+  </dl>
 
   <h2>You don't want to be filmed?</h2>
-  <p>No problem. Talk to me, call me (number on the poster) or write to me. Tell me
-  roughly when you climbed and what you were wearing, so that I can find you. I
-  then delete all footage of you.</p>
+  <p>No problem. Talk to me, call me (number on the poster) or write to me. Tell me roughly
+  when you climbed and what you were wearing, so that I can find you. I then delete all
+  footage of you. If you can't reach me later: Prof. Dr. Martin Weisenhorn,
+  <a href="mailto:martin.weisenhorn@ost.ch">martin.weisenhorn@ost.ch</a>.</p>
   <a class="button" href="mailto:aaron.ricca@ost.ch?subject=Teamplausch%202026%3A%20please%20delete%20my%20footage&amp;body=Hi%20Aaron%2C%0A%0Aplease%20delete%20the%20footage%20of%20me%20from%20the%20Teamplausch%20recording%20(28%20November%202026).%0A%0ATo%20find%20me%3A%0A-%20roughly%20when%20I%20climbed%3A%20%0A-%20what%20I%20was%20wearing%3A%20%0A%0AThanks">Ask for deletion by email</a>
 
-  <h2>Responsible</h2>
-  <p>Aaron Ricca, OST Eastern Switzerland University of Applied Sciences,
-  supervised by Prof. Dr. Martin Weisenhorn. Data protection: Swiss Federal Act on
-  Data Protection (DSG, SR 235.1).</p>
-</section>
+  <h2>Let's connect!</h2>
+  <p>You climb, set routes, run a gym, or work on movement analysis or computer vision?
+  I'd love to hear your feedback and ideas and to meet new people. For the next steps, for
+  example in my Bachelor thesis, I'm looking for gyms and climbers who would like to take
+  part.</p>
+  <div class="card">
+    <strong>Aaron Ricca</strong> · Student of Electrical and Computer Engineering, OST<br>
+    <a href="mailto:aaron.ricca@ost.ch">aaron.ricca@ost.ch</a>
+    <a href="https://www.linkedin.com/in/aaron-ricca">LinkedIn</a>
+    <a href="https://github.com/Aaron-Ricca">GitHub</a>
+  </div>
 
-<div class="card">
-  <strong>Aaron Ricca</strong><br>
-  Student Elektrotechnik, OST · Student of Electrical and Computer Engineering, OST<br>
-  <a href="mailto:aaron.ricca@ost.ch">aaron.ricca@ost.ch</a>
+  <h2>Timeline</h2>
+  <ul class="timeline">
+    <li><strong>28 November 2026</strong> – recording at the Teamplausch</li>
+    <li><strong>18 December 2026</strong> – thesis submission</li>
+    <li><strong>29 January 2027</strong> – presentation at OST</li>
+  </ul>
 </div>
 </main>
 
-<footer>Teamplausch, 28. November 2026 · 28 November 2026</footer>
+<footer class="wrap">
+  <span lang="de">Verantwortlich: Aaron Ricca, OST Ostschweizer Fachhochschule, betreut von
+  Prof. Dr. Martin Weisenhorn.</span>
+  <span lang="en">Responsible: Aaron Ricca, OST Eastern Switzerland University of Applied
+  Sciences, supervised by Prof. Dr. Martin Weisenhorn.</span>
+</footer>
+
+<script>
+  // Language: saved choice, then #de/#en in the URL, then the browser language.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("lang"); } catch (e) {}
+    var hash = location.hash.replace("#", "");
+    var lang = (hash === "de" || hash === "en") ? hash
+             : saved ? saved
+             : ((navigator.language || "de").toLowerCase().indexOf("de") === 0 ? "de" : "en");
+    function set(l) {
+      document.body.className = l;
+      document.documentElement.lang = l;
+      document.querySelectorAll(".switch button").forEach(function (b) {
+        b.classList.toggle("active", b.dataset.set === l);
+        b.setAttribute("aria-pressed", b.dataset.set === l);
+      });
+      try { localStorage.setItem("lang", l); } catch (e) {}
+    }
+    document.querySelectorAll(".switch button").forEach(function (b) {
+      b.addEventListener("click", function () { set(b.dataset.set); });
+    });
+    set(lang);
+  })();
+</script>
 </body>
 </html>

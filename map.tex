@@ -1,0 +1,108 @@
+% Schematic gym plan for the Teamplausch notice. Geometry from Aaron's reMarkable
+% notes (map_notes_remarkable.pdf, 2026-11-22) and his corrections: one connected
+% wall from A to G (right angles except E1 and E2), H1 and H2 separate;
+% beige = upper floor, grey = mats. Coordinates are pixels of the gym's plan
+% (map_gym_original.png), y pointing down.
+% Build: latexmk -pdf map.tex  ->  map.pdf (poster),
+%        pdftoppm -r 220 -png -singlefile map.pdf docs/img/map  (website).
+\documentclass[border=2mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=1]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{fontawesome5}
+\definecolor{ostmagenta}{HTML}{D82366}
+\definecolor{depetrol}{HTML}{00707A}
+\definecolor{ostdark}{HTML}{292025}
+\definecolor{wall}{HTML}{9A9196}
+\definecolor{mats}{HTML}{E6E1E4}
+\definecolor{upper}{HTML}{F8F1E1}
+\definecolor{block}{HTML}{D3CCD0}
+
+\begin{document}
+\begin{tikzpicture}[x=0.42mm, y=-0.42mm, line join=round, line cap=round,
+    arch/.style={ostdark!50, line width=0.3mm},
+    stairs/.style={ostdark!40, line width=0.2mm},
+    other/.style={wall, line width=1.5mm},
+    filmed/.style={ostmagenta, line width=2.1mm},
+    lbl/.style={font=\bfseries\large, text=ostdark!85},
+    flbl/.style={font=\bfseries\large, text=ostmagenta}]
+
+  % ---------------------------------------------------------- floor (ground level = white)
+  \fill[white] (11,43) -- (339,43) -- (339,67) -- (312.5,67) -- (312.5,130) -- (331,130)
+               -- (331,163) -- (11,163) -- cycle;
+
+  % mats: main hall and inside E2
+  \fill[mats] (104,50) -- (249,50) -- (249,113) -- (279,113) -- (293,135) -- (293,144)
+              -- (256,144) -- (256,137) -- (214,137) -- (214,120) -- (177,120) -- (177,133)
+              -- (137,133) -- (137,143) -- (134,143) -- (104,92) -- cycle;
+  \fill[mats] (66.5,112) -- (84,100) -- (112,142) -- (111,163) -- (66.5,163) -- cycle;
+
+  % upper floor: top-left area with the roof of the F cave, corridor between E2 and E1,
+  % corridor along the bottom wall
+  \fill[upper] (11,50) -- (104,50) -- (104,92) -- (134,143) -- (137,148) -- (270,148)
+               -- (270,163) -- (111,163) -- (112,142) -- (84,100) -- (66.5,112)
+               -- (66.5,131) -- (21,131) -- (21,145) -- (11,145) -- cycle;
+  \draw[arch] (137,148) -- (270,148);
+  \draw[arch] (66.5,131) -- (21,131);  \draw[arch] (21,145) -- (11,145);
+  \node[align=center, font=\footnotesize\bfseries] at (38,88)
+       {\textcolor{depetrol}{Obergeschoss}\\[-0.4mm]\textcolor{ostmagenta}{Upper floor}};
+
+  % stairs down: bottom left and at the end of the bottom corridor
+  \draw[arch, fill=white] (21,131) rectangle (56,145);
+  \foreach \x in {23,25.5,...,55} \draw[stairs] (\x,133) -- (\x,143);
+  \draw[arch, fill=white] (272,148) rectangle (293,161);
+  \foreach \x in {274,276.5,...,292} \draw[stairs] (\x,149) -- (\x,160);
+  \draw[arch] (313.5,47) rectangle (336,64);                   % room top right
+
+  % bistro roof
+  \draw[arch, fill=white] (249,51) rectangle (302,107);
+  \node[font=\itshape, text=ostdark!75] at (275.5,76) {Bistro};
+
+  % building outline
+  \draw[ostdark!70, line width=0.6mm] (11,43) -- (339,43) -- (339,67) -- (312.5,67)
+               -- (312.5,130) -- (331,130) -- (331,163) -- (11,163) -- cycle;
+  \draw[arch] (11,50) -- (312.5,50);
+
+  % ---------------------------------------------------------- the connected wall A ... G
+  % solid wall structure behind C, D, B and A
+  \fill[block] (137,133) -- (177,133) -- (177,120) -- (214,120) -- (214,137) -- (256,137)
+               -- (256,144) -- (293,144) -- (293,148) -- (137,148) -- cycle;
+  \draw[arch] (67,53) rectangle (104,92);                      % F cave
+  % not filmed: C, D, E1, F, G (one line) and E2 hanging from F
+  \draw[other] (214,137) -- (214,120) -- (177,120) -- (177,133) -- (137,133) -- (137,143)
+               -- (134,143) -- (104,92) -- (104,53) -- (131,53);
+  \draw[other] (84,92) -- (84,100);
+  \draw[other] (111,163) -- (112,142) -- (84,100) -- (66.5,112) -- (66.5,130);
+  % filmed: B and A
+  \draw[filmed] (214,137) -- (256,137) -- (256,144) -- (293,144);
+  \node[lbl] at (86,73) {F};
+  \node[lbl] at (118,62) {G};
+  \node[lbl] at (127,111) {E1};
+  \node[lbl] at (88,140) {E2};
+  \node[lbl] at (157,141) {D};
+  \node[lbl] at (196,131) {C};
+  \node[flbl] at (234,128) {B};
+  \node[flbl] at (274,135) {A};
+
+  % ---------------------------------------------------------- separate walls H1, H2 (filmed)
+  \draw[filmed] (161,50) -- (175,66) -- (190,53) -- (199,63);   % H1
+  \draw[filmed] (199,63) -- (242,51);                           % H2
+  \node[flbl] at (176,79) {H1};
+  \node[flbl] at (222,75) {H2};
+
+  % ---------------------------------------------------------- cameras and views
+  \fill[ostmagenta, opacity=0.13] (196,118) -- (157,55) -- (246,52) -- cycle;   % on C -> H1, H2
+  \fill[ostmagenta, opacity=0.13] (262,104) -- (212,135) -- (295,143) -- cycle;  % bistro roof -> A, B
+  \node[circle, fill=ostmagenta, text=white, inner sep=1.2mm, font=\small] at (196,118) {\faVideo};
+  \node[circle, fill=ostmagenta, text=white, inner sep=1.2mm, font=\small] at (262,104) {\faVideo};
+
+  % ---------------------------------------------------------- you are here
+  \fill[ostdark] (312.5,117) circle (2.3mm);
+  \fill[white] (312.5,117) circle (0.9mm);
+  \draw[ostdark, line width=0.35mm] (316,113) -- (326,100);
+  \node[anchor=south west, align=left, font=\footnotesize\bfseries, inner sep=0.8mm]
+       at (322,100) {\textcolor{depetrol}{Du bist hier}\\\textcolor{ostmagenta}{You are here}};
+\end{tikzpicture}
+\end{document}

@@ -1,6 +1,7 @@
 % A3 notice poster for the Teamplausch recording, German and English side by side.
 % Build: latexmk -pdf teamplausch_poster.tex && latexmk -c
-% Photo: save photo.jpg (portrait, about 4:5) next to this file.
+% Optional file: photo.jpg (portrait, about 4:5) next to this file. The map is map.pdf (map.tex).
+% Colours: German titles/subtitles/headings petrol, English ones magenta, body text dark.
 \documentclass{article}
 \usepackage[a3paper, hmargin=18mm, vmargin=14mm]{geometry}
 \usepackage[T1]{fontenc}
@@ -14,10 +15,13 @@
 \usepackage{fontawesome5}
 \usepackage{qrcode}
 \usepackage{array}
+\usepackage{tikz}
 
 \definecolor{ostmagenta}{HTML}{D82366}
 \definecolor{ostdark}{HTML}{292025}
 \definecolor{cardgrey}{HTML}{F2F0F1}
+\definecolor{recred}{HTML}{E10600}
+\definecolor{depetrol}{HTML}{00707A}   % German titles and subtitles; English ones are magenta
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \hyphenpenalty=10000 \exhyphenpenalty=10000
@@ -25,132 +29,165 @@
 
 \newcommand{\size}[2]{\fontsize{#1}{#2}\selectfont}
 \newcommand{\siteurl}{https://aaron-ricca.github.io/teamplausch/}
+\newcommand{\profmail}{martin.weisenhorn@ost.ch}
 \newlength{\colw}\setlength{\colw}{121.8mm}
-\newcommand{\bodysize}{\size{13}{17}}
 
-% One section in both languages: {German heading}{German text}{English heading}{English text}
-\newcommand{\bisection}[4]{%
-  \begin{tabular}{@{}p{\colw}@{\hspace{8.5mm}}!{\color{ostdark!25}\vrule width 0.4pt}@{\hspace{8.5mm}}p{\colw}@{}}
-    {\raggedright\size{16}{20}\bfseries\color{ostmagenta}#1\par}\vspace{1.2mm}
-    {\raggedright\bodysize#2\par} &
-    {\raggedright\size{16}{20}\bfseries\color{ostmagenta}#3\par}\vspace{1.2mm}
-    {\raggedright\bodysize#4\par}
-  \end{tabular}\par\vspace{3mm}}
+% Heading and text of one language inside a table cell
+\newcommand{\headde}[1]{{\raggedright\size{15}{18.5}\bfseries\color{depetrol}#1\par}\vspace{1mm}}
+\newcommand{\headen}[1]{{\raggedright\size{15}{18.5}\bfseries\color{ostmagenta}#1\par}\vspace{1mm}}
+\newcommand{\body}[1]{{\raggedright\size{12}{16}#1\par}}
+\newcommand{\gap}{\\[4mm]}
 
 \begin{document}
 
 % ---------------------------------------------------------------- header
 \begin{minipage}[c]{180mm}
-  {\size{15}{18}\bfseries\color{ostmagenta}TEAMPLAUSCH \textperiodcentered{} 28.~NOVEMBER 2026\par}
+  {\size{14}{17}\bfseries\color{depetrol}TEAMPLAUSCH \textperiodcentered{} 28.~NOVEMBER 2026\par}
 \end{minipage}\hfill
 \begin{minipage}[c]{60mm}\raggedleft
   \includegraphics[height=11mm]{OST-logo.jpg}
 \end{minipage}
 
 \vspace{4mm}
-{\raggedright\size{44}{48}\bfseries Dieser Wettkampf wird gefilmt\par}
-\vspace{1mm}
-{\raggedright\size{30}{34}\bfseries\color{ostmagenta} This competition is being filmed\par}
-\vspace{5mm}
-{\raggedright\size{14.5}{18.5}Für eine studentische Forschungsarbeit an der OST, mit dem Einverständnis der Veranstalter.\par
-\color{ostdark!70}For a student research project at OST, with the organisers' permission.\par}
-\vspace{4mm}
+\begin{minipage}[c]{40mm}
+  \begin{tikzpicture}
+    \fill[ostmagenta] (0,0) circle (16mm);
+    \node[text=white] at (0,-1mm) {\size{46}{46}\faVideo};
+    \draw[recred, line width=0.5mm, fill=white, rounded corners=1.5mm] (3mm,10mm) rectangle (22mm,18mm);
+    \fill[recred] (6.5mm,14mm) circle (2mm);
+    \node[anchor=west, text=recred, inner sep=0] at (9.3mm,14mm) {\size{12}{12}\bfseries REC};
+  \end{tikzpicture}
+\end{minipage}\hspace{6mm}%
+\begin{minipage}[c]{212mm}
+  {\raggedright\size{39}{43}\bfseries\color{depetrol} Dieser Wettkampf wird gefilmt\par}
+  \vspace{1.5mm}
+  {\raggedright\size{27}{31}\bfseries\color{ostmagenta} This competition is being filmed\par}
+\end{minipage}
+
+\vspace{4.5mm}
+{\raggedright\size{14}{18}\textcolor{depetrol}{Für eine studentische Forschungsarbeit an der OST, mit dem Einverständnis der Veranstalter.}\par
+\textcolor{ostmagenta}{For a student research project at OST, with the organisers' permission.}\par}
+\vspace{3mm}
 {\color{ostmagenta}\rule{\textwidth}{1.2pt}}
-\vspace{6mm}
+\vspace{4mm}
 
 % ---------------------------------------------------------------- texts
-\bisection{Worum geht es?}{%
-Ich bin Aaron und studiere Elektrotechnik an der OST in Rapperswil. In meiner
-Semesterarbeit \emph{Visual Boulder Trainer} entwickle ich ein System, das mit
-einer Kamera misst, wo Kletternde ihre Hände auf die Griffe legen. Später soll
-es nach einem Sturz zeigen, wo der eigene Griff von den erfolgreichen Versuchen
-abweicht. Ein Wettkampf ist dafür ideal: Viele versuchen dieselben Boulder, und
-die erfolgreichen Versuche bilden die Referenz.}%
-{What is this about?}{%
-I'm Aaron and I study Electrical and Computer Engineering at OST in
-Rapperswil. In my semester thesis \emph{Visual Boulder Trainer} I am developing
-a system that uses a camera to measure where climbers place their hands on the
-holds. Later it should show a climber who fell where their grip differed from
-the successful attempts. A competition is ideal for this: many people try the
-same boulders, and the successful attempts become the reference.}
-
-\bisection{Was wird aufgenommen?}{%
-Ein bis zwei Kameras filmen die Wände von oben. Sie nehmen nur Bild auf, keinen
-Ton, und werden vor dem Finale abgebaut. Mich interessieren die Hände auf den
-Griffen, nicht wer du bist.}%
-{What is recorded?}{%
-One or two cameras film the walls from above. They record video only, no
-sound, and are taken down before the finals. What I look at are the hands on
-the holds, not who you are.}
-
-\bisection{Was passiert mit den Videos?}{%
-Die Videos bleiben auf meinem Laptop und auf einem Computer der OST. Ich
-verwende sie nur für dieses Projekt und gebe sie nicht weiter. Gesichter werden
-automatisch unkenntlich gemacht: In meiner Arbeit und ihrer Präsentation
-erscheinen nur Bilder mit unkenntlichen Gesichtern, und nichts wird online
-gestellt. Aufnahmen, auf denen Kinder oder Jugendliche erkennbar sind, lösche
-ich.}%
-{What happens with the videos?}{%
-The videos stay on my laptop and on a computer at OST. I use them only for
-this project and do not pass them on. Faces are blurred automatically: my
-thesis and its presentation only show images with blurred faces, and nothing
-is posted online. Footage in which children or teenagers can be recognised is
-deleted.}
-
-\bisection{Wie lange werden sie aufbewahrt?}{%
-Die Videos werden für dieses Projekt aufbewahrt. Wenn du es wünschst, lösche
-ich deine Aufnahmen jederzeit, auch lange nach dem Wettkampf.}%
-{How long are they kept?}{%
-The videos are kept for this project. If you ask, I delete your footage at any
-time, also long after the competition.}
-
-\bisection{Du willst nicht gefilmt werden?}{%
-Kein Problem. Sprich mich direkt an (ich bin auf dem Foto), ruf an, schreib mir
-oder nutze den QR-Code. Sag mir ungefähr, wann du geklettert bist und was du
-anhattest, damit ich dich finde. Dann lösche ich alle Aufnahmen von dir.}%
-{You don't want to be filmed?}{%
-No problem. Talk to me (I'm the one in the photo), call, write, or use the QR
+\begin{tabular}{@{}p{\colw}@{\hspace{8.5mm}}!{\color{ostdark!25}\vrule width 0.4pt}@{\hspace{8.5mm}}p{\colw}@{}}
+\headde{Worum geht es?}
+\body{Ich bin Aaron und studiere Elektrotechnik an der OST in Rapperswil. In meiner
+Semesterarbeit \emph{Visual Boulder Trainer} entwickle ich ein System, das mit einer
+Kamera misst, wo Kletternde ihre Hände auf die Griffe legen. Später soll es nach
+einem Sturz zeigen, wo der eigene Griff von den erfolgreichen Versuchen abweicht.
+Ein Wettkampf ist dafür ideal: Viele versuchen dieselben Boulder, und die
+erfolgreichen Versuche bilden die Referenz.}
+&
+\headen{What is this about?}
+\body{I'm Aaron and I study Electrical and Computer Engineering at OST in Rapperswil.
+In my semester thesis \emph{Visual Boulder Trainer} I am developing a system that
+uses a camera to measure where climbers place their hands on the holds. Later it
+should show a climber who fell where their grip differed from the successful
+attempts. A competition is ideal for this: many people try the same boulders, and
+the successful attempts become the reference.}
+\gap
+\headde{Was wird aufgenommen?}
+\body{Zwei Kameras filmen von oben: eine die Sektoren A und B, eine die Sektoren H1
+und H2 (Plan unten). Sie nehmen nur Bild auf, keinen Ton, und werden vor dem Finale
+abgebaut. Mich interessieren die Hände auf den Griffen, nicht wer du bist.}
+&
+\headen{What is recorded?}
+\body{Two cameras film from above: one sectors A and B, one sectors H1 and H2 (map
+below). They record video only, no sound, and are taken down before the finals.
+What I look at are the hands on the holds, not who you are.}
+\gap
+\headde{Was passiert mit den Videos?}
+\body{Die Videos bleiben auf meinem Laptop und in den Speichern der OST. Sie werden
+nur für diese Arbeit und mögliche Folgearbeiten von Studierenden an der OST
+verwendet, betreut von Prof.\ Dr.\ Martin Weisenhorn, und nicht ausserhalb der OST
+weitergegeben. Gesichter werden automatisch unkenntlich gemacht: In Arbeiten und
+Präsentationen erscheinen nur Bilder mit unkenntlichen Gesichtern, und nichts wird
+online gestellt. Aufnahmen, auf denen Kinder oder Jugendliche erkennbar sind,
+lösche ich. Die Videos werden für diese Projekte aufbewahrt; deine Aufnahmen lösche
+ich auf Wunsch jederzeit.}
+&
+\headen{What happens with the videos?}
+\body{The videos stay on my laptop and in OST's storage. They are used only for this
+thesis and possible follow-up projects of students at OST, supervised by Prof.\
+Dr.\ Martin Weisenhorn, and are not passed on outside OST. Faces are blurred
+automatically: theses and presentations only show images with blurred faces, and
+nothing is posted online. Footage in which children or teenagers can be recognised
+is deleted. The videos are kept for these projects; I delete your footage whenever
+you ask.}
+\gap
+\headde{Du willst nicht gefilmt werden?}
+\body{Kein Problem. Sprich mich direkt an (ich bin auf dem Foto), ruf an, schreib
+mir oder nutze den QR-Code. Sag mir ungefähr, wann du geklettert bist und was du
+anhattest, damit ich dich finde. Dann lösche ich alle Aufnahmen von dir. Falls du
+mich später nicht erreichst: Prof.\ Dr.\ Martin Weisenhorn, \profmail.}
+&
+\headen{You don't want to be filmed?}
+\body{No problem. Talk to me (I'm the one in the photo), call, write, or use the QR
 code. Tell me roughly when you climbed and what you were wearing, so that I can
-find you. I then delete all footage of you.}
+find you. I then delete all footage of you. If you can't reach me later: Prof.\
+Dr.\ Martin Weisenhorn, \profmail.}
+\end{tabular}
 
-\renewcommand{\bodysize}{\size{11.5}{15}}
-\bisection{Verantwortlich}{%
-Aaron Ricca, OST Ostschweizer Fachhochschule, betreut von Prof.\ Dr.\ Martin
-Weisenhorn. Datenschutz: Bundesgesetz über den Datenschutz (DSG, SR~235.1).}%
-{Responsible}{%
-Aaron Ricca, OST Eastern Switzerland University of Applied Sciences,
-supervised by Prof.\ Dr.\ Martin Weisenhorn. Data protection: Swiss Federal Act
-on Data Protection (DSG, SR~235.1).}
+\vspace{3mm}
+
+% ---------------------------------------------------------------- map
+\begin{minipage}[c]{130mm}
+  \includegraphics[width=130mm]{map.pdf}
+\end{minipage}\hspace{9mm}%
+\begin{minipage}[c]{122mm}
+  {\raggedright\size{15}{18.5}\bfseries\color{depetrol}Gefilmte Sektoren\par}
+  \vspace{1mm}
+  {\raggedright\size{12}{16}Kamera über dem Bistro: A und B\\
+  Kamera auf Sektor C: H1 und H2\\
+  Graue Wände werden nicht gefilmt.\par}
+  \vspace{3mm}
+  {\raggedright\size{15}{18.5}\bfseries\color{ostmagenta}Filmed sectors\par}
+  \vspace{1mm}
+  {\raggedright\size{12}{16}Camera above the bistro: A and B\\
+  Camera on top of sector C: H1 and H2\\
+  Grey walls are not filmed.\par}
+\end{minipage}
 
 \vfill
 
 % ---------------------------------------------------------------- contact
 \begin{tcolorbox}[enhanced, colback=cardgrey, colframe=cardgrey, arc=4mm,
-  left=7mm, right=7mm, top=4mm, bottom=4mm, boxrule=0pt]
-  \begin{minipage}[c]{34mm}
+  left=6mm, right=6mm, top=3mm, bottom=3mm, boxrule=0pt]
+  \begin{minipage}[c]{29mm}
     \IfFileExists{photo.jpg}{%
-      \includegraphics[width=34mm, height=42mm, keepaspectratio]{photo.jpg}}{%
+      \includegraphics[width=29mm, height=36mm, keepaspectratio]{photo.jpg}}{%
       \tcbox[colback=white, colframe=ostdark!40, boxrule=0.5mm, arc=1.5mm, size=fbox]{%
-        \begin{minipage}[c][40mm][c]{32mm}\centering
-          \textcolor{ostdark!50}{\size{22}{22}\faCamera}\par\vspace{2.5mm}
-          \textcolor{red}{\size{11}{14}Foto / photo\\(placeholder)}
+        \begin{minipage}[c][34mm][c]{27mm}\centering
+          \textcolor{ostdark!50}{\size{20}{20}\faCamera}\par\vspace{2mm}
+          \textcolor{red}{\size{10.5}{13}Foto / photo\\(placeholder)}
         \end{minipage}}}
-  \end{minipage}\hspace{9mm}%
-  \begin{minipage}[c]{150mm}
-    {\size{28}{32}\bfseries Aaron Ricca\par}
+  \end{minipage}\hspace{6mm}%
+  \begin{minipage}[c]{80mm}
+    {\size{24}{28}\bfseries Aaron Ricca\par}
     \vspace{1.5mm}
-    {\size{13}{17}\color{ostdark!80}Student Elektrotechnik, OST\\
-      Student of Electrical and Computer Engineering, OST\par}
-    \vspace{4.5mm}
-    {\size{18}{25}%
-      \textcolor{ostmagenta}{\faPhone}\hspace{3.5mm}+41 79 591 07 90\par
-      \textcolor{ostmagenta}{\faEnvelope}\hspace{3.5mm}aaron.ricca@ost.ch\par
-      \textcolor{ostmagenta}{\faGlobe}\hspace{3.5mm}aaron-ricca.github.io/teamplausch\par}
+    {\raggedright\size{12}{15.5}\textcolor{depetrol}{Student Elektrotechnik, OST}\par
+      \textcolor{ostmagenta}{Student of Electrical and Computer Engineering, OST}\par}
+  \end{minipage}\hspace{5mm}%
+  \begin{minipage}[c]{88mm}
+    {\size{13.5}{19}%
+      \textcolor{ostmagenta}{\faPhone}\hspace{3mm}+41 79 591 07 90\par
+      \textcolor{ostmagenta}{\faEnvelope}\hspace{3mm}aaron.ricca@ost.ch\par
+      \textcolor{ostmagenta}{\faGlobe}\hspace{3mm}aaron-ricca.github.io/teamplausch\par}
   \end{minipage}\hfill
-  \begin{minipage}[c]{52mm}\centering
-    \qrcode[height=31mm]{\siteurl}\par\vspace{2mm}
-    {\size{10}{12.5}Infos und Löschanfrage\\Information and deletion request\par}
+  \begin{minipage}[c]{36mm}\centering
+    \qrcode[height=26mm]{\siteurl}\par\vspace{1.5mm}
+    {\size{9.5}{12}\textcolor{depetrol}{Infos, Datenschutz, Löschanfrage}\\
+      \textcolor{ostmagenta}{Information, privacy, deletion}\par}
   \end{minipage}
 \end{tcolorbox}
+
+\vspace{1.5mm}
+{\raggedright\size{10}{12.5}\color{ostdark!80}Verantwortlich / responsible: Aaron Ricca,
+OST Ostschweizer Fachhochschule, betreut von / supervised by Prof.\ Dr.\ Martin
+Weisenhorn (\profmail). Datenschutz / data protection: Bundesgesetz über den
+Datenschutz (DSG, SR~235.1).\par}
 
 \end{document}
